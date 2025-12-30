@@ -1,0 +1,55 @@
+<head>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+    
+    <!-- HEADER (Given Code — Unchanged) -->
+    <header>
+        <div class="container nav-container">
+            <div class="logo">Asiphile.S Lubanyana</div>
+            <div class="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-links">
+                <li><a href="Index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="skills.html">Skills</a></li>
+                <li><a href="certificates.html">Certificates</a></li>
+                <li><a href="badges.html">Badges</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="project.html">Project</a></li>
+            </ul>
+        </div>
+    </header>
+<!-- About Section -->
+<section id="about">
+  <div class="container">
+    <h2 class="section-title">About Me</h2>
+    <div class="about-content">
+      <div class="about-text">
+        <h3>My Journey</h3>
+        <p>Diploma graduate in Information and Communication Technology in Application Development at Durban University of Technology with 12 distinctions. I have developed strong communication and problem-solving skills throughout my academic journey.</p>
+        <p>I am eager to apply my technical knowledge and learn in a professional environment to contribute to organizational success. My goal is to become a proficient software developer who can create innovative solutions to real-world problems.</p>
+      </div>
+      <div class="about-text">
+        <h3>Education</h3>
+        <p><strong>Durban University of Technology</strong><br>
+        Diploma in Information and Communication Technology: Application Development<br>
+        2023 - 2025</p>
+        <h3>Career Objectives</h3>
+        <p>Seeking an opportunity to apply my technical skills in C#, ASP.NET, SQL, and other technologies in a professional setting where I can contribute to team success while further developing my abilities.</p>
+      </div>
+    </div>
+  </div>
+</section >
+<script>
+    // Mobile menu toggle
+    const toggle = document.querySelector('.menu-toggle');
+    const navLinks = document.querySelector('.nav-links');
+
+    toggle.addEventListener('click', () => {
+        navLinks.classList.toggle('active');
+    });
+</script>
+</body>

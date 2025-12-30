@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Asiphile Sabelo Lubanyana | Portfolio</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+     <style>
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background-color: #3498db;
+            color: white;
+            padding: 12px 24px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: #2980b9;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER (Given Code — Unchanged) -->
+    <header>
+        <div class="container nav-container">
+            <div class="logo">Asiphile.S Lubanyana</div>
+            <div class="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-links">
+                <li><a href="Index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="skills.html">Skills</a></li>
+                <li><a href="certificates.html">Certificates</a></li>
+                <li><a href="badges.html">Badges</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="project.html">Project</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Hello, I'm <span>Asiphile Sabelo Lubanyana</span></h1>
+            <h2>Diploma Graduate in ICT Application Development</h2>
+            <p>
+                A passionate and motivated junior software developer eager to build 
+                modern web and software solutions. Skilled in C#, ASP.NET Framework,
+                HTML, SQL, Azure fundamentals, Ethical Hacking and networking.
+            </p>
+               <!-- Option 1: Simple HTML download -->
+            <a href="CV_Asiphile.pdf" download="Asiphile_Resume.pdf" class="btn">
+               <i class="fas fa-download"></i> View My Resume
+            </a>
+        </div> 
+        <div class="hero-image">
+            <img src="AL_Booking/ChatGPT Image Dec 30, 2025, 07_52_23 PM.png" alt="Asiphile Lubanyana">
+        </div>
+    </section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="social-links">
+      <a href="https://www.linkedin.com/in/asiphile-lubanyana-a732a535a" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+      <a href="https://github.com/Asphile?tab=repositories" class="social-link"><i class="fab fa-github"></i></a>
+      <a href="https://www.credly.com/users/asiphile-lubanyana/badges" class="social-link" target="_blank"><i class="fas fa-award"></i></a>
+    </div>
+    <p>© 2025 Asiphile S. Lubanyana. All Rights Reserved.</p>
+  </div>
+</footer>
+
+
+<script>
+    // Mobile menu toggle
+    const toggle = document.querySelector('.menu-toggle');
+    const navLinks = document.querySelector('.nav-links');
+
+    toggle.addEventListener('click', () => {
+        navLinks.classList.toggle('active');
+    });
+
+     // Function to handle download with better error handling
+        function handleDownload(event) {
+            const fileUrl = 'CV_Asiphile.pdf';
+            const fileName = 'Asiphile_Resume.pdf';
+            
+            // Try to force download
+            try {
+                const link = document.createElement('a');
+                link.href = fileUrl;
+                link.download = fileName;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                
+                // Prevent default if download worked
+                event.preventDefault();
+                
+                // Optional: Show success message
+                setTimeout(() => {
+                    alert('Resume download started!');
+                }, 100);
+            } catch (error) {
+                console.error('Download error:', error);
+                // Allow default behavior if our method fails
+                return true;
+            }
+        }
+        
+        // Alternative: Check if file exists before attempting download
+        function checkAndDownload() {
+            const pdfUrl = 'CV_Asiphile.pdf';
+            
+            // First check if file exists
+            fetch(pdfUrl, { method: 'HEAD' })
+                .then(response => {
+                    if (response.ok) {
+                        // File exists, proceed with download
+                        const link = document.createElement('a');
+                        link.href = pdfUrl;
+                        link.download = 'Asiphile_Resume.pdf';
+                        document.body.appendChild(link);
+                        link.click();
+                        document.body.removeChild(link);
+                    } else {
+                        alert('File not found. Please check the file path.');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('Unable to download file. Please try again.');
+                });
+        }
+</script>
+
+</body>
+</html>
